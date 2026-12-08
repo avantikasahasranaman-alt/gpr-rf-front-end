@@ -1,0 +1,11 @@
+* Behavioral GPR RF chain demonstration at scaled carrier frequencies
+* The original schematic is preserved separately.
+Vlo lo_signal 0 SIN(0 1 10k)
+Vrx rx_signal 0 SIN(0 0.25 10010)
+Bmix mixed 0 V=V(rx_signal)*V(lo_signal)
+Rlp mixed lpf_out 10k
+Clp lpf_out 0 1u
+.tran 1u 500m 0 1u
+.meas tran output_pp PP V(lpf_out) FROM=200m TO=500m
+.meas tran beat_period TRIG V(lpf_out) VAL=0 TD=200m RISE=1 TARG V(lpf_out) VAL=0 TD=200m RISE=2
+.end
